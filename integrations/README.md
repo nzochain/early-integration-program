@@ -2,9 +2,10 @@
 
 Educational examples for calling the NZOChain **REST API**. There is **no official SDK** in this release.
 
-Base URL: `https://api.nzochain.com`  
+Base URL: `https://api.nzochain.com/api`  
 Auth header: `X-API-Key: YOUR_NZOCHAIN_API_KEY`  
-Primary starter endpoint: `POST /api/v1/wallets/risk`
+Primary starter endpoint: `POST /api/v1/wallets/risk`  
+EVM networks: 18 keys listed in [../api/supported-networks.md](../api/supported-networks.md)
 
 | Guide | Language |
 |---|---|
@@ -28,8 +29,10 @@ Primary starter endpoint: `POST /api/v1/wallets/risk`
 |---|---|---|
 | `POST` | `/api/v1/wallets/risk` | Free |
 | `POST` | `/api/v1/contracts/risk` | Free |
+| `POST` | `/api/v1/contracts/token` | Free |
 | `POST` | `/api/v1/transactions/analyze` | Starter |
 | `POST` | `/api/v1/transactions/simulate` | Starter (+ simulation quota) |
 | `POST` | `/api/v1/threats/check` | Growth |
+| `POST` | `/api/v1/forensics/investigations` | Starter + opt-in scope |
 
 Source of truth: https://docs.nzochain.com/api/v1

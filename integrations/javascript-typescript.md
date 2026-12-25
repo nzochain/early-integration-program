@@ -47,7 +47,7 @@ async function walletRisk(wallet, network = 'ethereum') {
   }
   if (res.status === 429) {
     throw new Error(
-      `Quota/rate limited: ${body.code || 'RATE_LIMIT_OR_HARD_CEILING'} resetAt=${body.resetAt || 'n/a'}`,
+      `Quota/rate limited: ${body.code || 'RATE_LIMIT'} resetAt=${body.resetAt || 'n/a'}`,
     );
   }
   if (!res.ok || body.success === false) {
@@ -70,7 +70,12 @@ walletRisk('0xYOUR_WALLET_ADDRESS', 'ethereum')
 ## TypeScript
 
 ```typescript
-type Network = 'ethereum' | 'bnb' | 'polygon' | 'arbitrum';
+type Network =
+  | 'ethereum' | 'bnb' | 'polygon' | 'arbitrum'
+  | 'base' | 'optimism' | 'avalanche' | 'unichain'
+  | 'gnosis' | 'linea' | 'zksync' | 'scroll'
+  | 'mantle' | 'sonic' | 'celo' | 'sei'
+  | 'berachain' | 'cronos';
 type RiskLevel = 'SAFE' | 'CAUTION' | 'HIGH' | 'CRITICAL';
 type Decision = 'ALLOW' | 'REVIEW' | 'BLOCK';
 

@@ -1,6 +1,6 @@
 # Use case: transaction simulation
 
-Simulate a transaction to understand potential outcomes before signing, within plan quotas.
+Simulate an EVM transaction before signing, within plan quotas. Simulation does not broadcast.
 
 ---
 
@@ -10,9 +10,8 @@ Simulate a transaction to understand potential outcomes before signing, within p
 |---|---|
 | B2B plan | **Starter** or higher |
 | Scope | `transaction.analyze` |
-| Feature gate | `transaction_simulate` |
 | Auth | `X-API-Key` |
-| Monthly simulation quota | Starter 100 · Growth 2,000 · Business 10,000 · Enterprise under contract · Free **0** |
+| Monthly simulation quota | Starter 1,000 · Growth 5,000 · Business 25,000 · Enterprise under contract · Free **0** |
 
 Exhausted simulation quota → `403 SIMULATION_QUOTA`.
 
@@ -34,31 +33,18 @@ Exhausted simulation quota → `403 SIMULATION_QUOTA`.
 }
 ```
 
-Source: https://docs.nzochain.com/api/v1
+`network` accepts the 18 EVM keys. Solana is rejected on this endpoint.
 
 ---
 
-## External dependency (Tenderly)
+## Current mechanism
 
-- **Live** simulation requires **Tenderly** when configured.
-- Without Tenderly (or if the live call fails), the API returns **static / degraded** analysis.
-- Do **not** guarantee successful simulation for every contract or network.
+The v1 contract uses native EVM simulation:
 
-Enterprise docs may reference Tenderly when configured under contract.
+- `eth_simulateV1` on networks where that method is verified
+- explicit `eth_call` preflight fallback on networks without verified `eth_simulateV1`
+- Cronos uses public RPC; simulation preflight is not available there
 
----
+If live simulation is unavailable, treat the response as static/degraded analysis — never as a safety guarantee.
 
-## Limitations
-
-- Not available on Free
-- Separate simulation quota from general API call quota
-- Advisory / best-effort outcomes
-- Supported networks remain the four EVM networks documented for the product
-
----
-
-## Related
-
-- [transaction-analysis.md](./transaction-analysis.md)
-- [PRICING.md](../PRICING.md)
-- [api/rate-limits-and-errors.md](../api/rate-limits-and-errors.md)
+Official docs: https://docs.nzochain.com/features/transaction-simulation

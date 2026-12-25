@@ -39,6 +39,7 @@ Fired when an approval revocation is confirmed on-chain.
 
 - `X-NZOChain-Signature: sha256=<hmac>`
 - `X-NZOChain-Event: revocation.completed`
+- `X-NZOChain-Delivery-Idempotency-Key: <deterministic-key>`
 
 ### Body (schema from public docs)
 

@@ -1,38 +1,24 @@
 # Use case: wallet risk scanning
 
-Assess the advisory risk of an EVM wallet address before onboarding, transfers or privileged actions.
+Assess the advisory risk of a wallet address before onboarding, transfers or privileged actions.
 
 ---
 
-## What it solves
-
-- On-demand RiskScore for a wallet on a supported network
-- Human-readable reasons and an advisory `decision` (`ALLOW` | `REVIEW` | `BLOCK`)
-- Integration into wallets, dApps, compliance triage queues and internal tooling
-
-RiskScore is based on heuristics, evaluation rules and multi-source security signals. It is **advisory**, not a guarantee of safety. It is **not** marketed here as an AI model.
-
----
-
-## How to query
+## Endpoint
 
 `POST https://api.nzochain.com/api/v1/wallets/risk`
 
-Headers:
-
-- `Content-Type: application/json`
-- `X-API-Key: YOUR_NZOCHAIN_API_KEY`
-
-Body:
+Headers: `Content-Type: application/json`, `X-API-Key`
 
 ```json
 {
   "wallet": "0xYOUR_WALLET_ADDRESS",
-  "network": "ethereum"
+  "network": "base"
 }
 ```
 
-Optional DTO fields documented publicly: `forceRefresh`, `includeBlocked`, `requesterWallet`.
+Optional fields: `forceRefresh`, `includeBlocked`, `requesterWallet`.  
+Optional header: `Idempotency-Key`.
 
 Scope: `wallet.scan` · Minimum plan: **Free**
 
@@ -40,34 +26,30 @@ Scope: `wallet.scan` · Minimum plan: **Free**
 
 ## Interpreting RiskScore
 
-Envelope fields from the API v1 contract:
-
 | Field | Meaning |
 |---|---|
-| `riskScore` | Numeric advisory score (0–100 scale in product docs) |
+| `riskScore` | Numeric advisory score (0–100) |
 | `riskLevel` | `SAFE` \| `CAUTION` \| `HIGH` \| `CRITICAL` |
 | `decision` | `ALLOW` \| `REVIEW` \| `BLOCK` |
-| `reasons` | Human-readable phrases when present |
-
-Typical mapping: CRITICAL/HIGH → BLOCK · CAUTION → REVIEW · SAFE → ALLOW.
-
-Product logic should decide how to act on `REVIEW` / `BLOCK` (block UX, require secondary confirmation, queue for manual review, etc.).
+| `reasons` | Human-readable phrases |
+| `permissions` | Detected approvals when present |
 
 ---
 
 ## Supported networks
 
-`ethereum` · `bnb` · `polygon` · `arbitrum`
+18 EVM keys listed in [api/supported-networks.md](../api/supported-networks.md).
 
-See [api/supported-networks.md](../api/supported-networks.md).
+The unified DTO also accepts `solana` / `solana-devnet`. Treat that as Solana Advisory only. Production currently reports Solana RPC as `rpc_not_configured`.
 
 ---
 
 ## Limitations
 
-- On-demand by default; scheduled re-scan is opt-in (6h) when available/enabled — not real-time or mempool monitoring
-- Solana and Base are not supported by the identified scan engine
+- On-demand by default; 4h heuristic reassessment and 6h opt-in re-scan are separate from Real-Time Monitoring
+- Real-Time Monitoring priority scope is 4 mainnets and is `NOT_VERIFIED` in production
 - Consumes monthly B2B API quota
 - Results are advisory only
 
-Examples: [integrations/](../integrations/)
+Examples: [integrations/](../integrations/)  
+Official docs: https://docs.nzochain.com/api/v1

@@ -28,14 +28,15 @@ This statement describes intent only. It is not a completed audit, a contracted 
 
 ### Available today
 
-- Wallet risk scanning (API + app flows)
-- Contract risk analysis
+- Wallet risk scanning on 18 EVM networks (API + app flows)
+- Contract and token risk analysis on 18 EVM networks
 - Transaction analysis (Transaction Firewall) on eligible B2B plans
-- Transaction simulation on eligible plans (live path may depend on Tenderly configuration; otherwise static / degraded analysis)
+- Transaction simulation on eligible plans (EVM `eth_simulateV1` or `eth_call` fallback)
 - Threat intelligence on Growth+ plans (standard / full by tier; Enterprise pilot-grade multi-source by contract)
-- Approval risk review and **user-authorized** revocation
+- Approval risk review and **user-authorized** revocation on 18 EVM networks
 - B2B webhook event: `revocation.completed`
 - REST API integration (no official SDK)
+- Solana Advisory as a separate consultative family (production RPC currently not configured)
 
 ### Evolving
 

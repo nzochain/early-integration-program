@@ -1,17 +1,10 @@
-# Use case: contract analysis
+# Use case: contract and token analysis
 
-Evaluate advisory risk for a smart contract / token address on a supported EVM network.
-
----
-
-## What it solves
-
-- On-demand contract risk signals for listing, swap warnings and dApp allowlists
-- Consistent Firewall-style envelope (`riskScore`, `riskLevel`, `decision`)
+Evaluate advisory risk for a smart contract or token address on a supported EVM network.
 
 ---
 
-## Endpoint
+## Contract security
 
 `POST https://api.nzochain.com/api/v1/contracts/risk`
 
@@ -22,26 +15,27 @@ Evaluate advisory risk for a smart contract / token address on a supported EVM n
 }
 ```
 
+## Token security
+
+`POST https://api.nzochain.com/api/v1/contracts/token`
+
+Same body shape. This endpoint separates native ERC-20 metadata/controls from complementary token intelligence and fails closed when that intelligence is unavailable.
+
 | Item | Value |
 |---|---|
 | Scope | `contract.scan` |
 | Minimum B2B plan | Free |
 | Auth | `X-API-Key` |
-
-Source: https://docs.nzochain.com/api/v1
+| Networks | 18 EVM keys |
 
 ---
 
 ## Operational notes
 
-- Same supported networks as wallet risk: `ethereum`, `bnb`, `polygon`, `arbitrum`
 - Missing scope → `403 SCOPE_REQUIRED`
 - Consumes monthly API call quota
+- Coverage of GoPlus/explorer enrichment is not identical on every EVM network
 - Treat output as advisory — contract analysis does not replace audits
+- Solana program inspection is a separate Advisory surface, not this EVM endpoint
 
----
-
-## Related
-
-- [wallet-risk-scanning.md](./wallet-risk-scanning.md)
-- Product feature overview: https://docs.nzochain.com/features/contract-analysis
+Official docs: https://docs.nzochain.com/features/contract-analysis

@@ -6,14 +6,14 @@ Review risky token approvals and revoke them **only** with the wallet owner’s 
 
 ---
 
-## Flow (available product behaviour)
+## Flow
 
-1. **Identify risky permissions** — review active approvals (unlimited vs capped; spender risk).
-2. **Review the permission** — inspect spender, token, amount/cap and risk assessment.
-3. **Prepare the revocation transaction** — product prepares the revoke tx for confirmation.
-4. **User signs in their wallet** — MetaMask, WalletConnect or other supported EVM connectors.
-5. **On-chain confirmation** — wait for blockchain confirmation.
-6. **Persist result in history** — confirmed revokes leave the active list / appear in history; B2B webhooks may emit `revocation.completed`.
+1. Identify risky permissions (unlimited vs capped; spender risk).
+2. Review spender, token, amount and network.
+3. Prepare the revocation transaction.
+4. User signs in their EVM wallet.
+5. Wait for on-chain confirmation.
+6. B2B webhooks may emit `revocation.completed`.
 
 Public feature docs: https://docs.nzochain.com/features/permission-revoke
 
@@ -21,40 +21,21 @@ Public feature docs: https://docs.nzochain.com/features/permission-revoke
 
 ## Plan notes (B2C app)
 
-Per public docs:
+Production `GET /api/plans` lists manual wallet-signed revocation on Free, Basic, Pro and Premium. Always confirm live app entitlements at https://app.nzochain.com/.
 
-- Users can review approvals with basic risk flagging on lower tiers.
-- Full approval revocation (single and bulk) through NZOChain is documented for **Pro** and **Premium**.
-- Always confirm live app entitlements at https://app.nzochain.com/
-
-Integrators building B2B products should not assume every B2C entitlement maps 1:1 to API scopes.
-
----
-
-## B2B webhook
-
-When a revocation is confirmed on-chain, projects subscribed to webhooks may receive:
-
-**Event (live):** `revocation.completed`
-
-Headers:
-
-- `X-NZOChain-Signature: sha256=<hmac>`
-- `X-NZOChain-Event: revocation.completed`
-
-Details: [api/webhooks.md](../api/webhooks.md)
-
-Roadmap (not live): `wallet.scan.completed`, `risk.alert`.
+B2C entitlements do not map 1:1 to B2B API scopes.
 
 ---
 
 ## Networks
 
-Scan and revoke cover the four EVM networks: Ethereum, BNB Chain, Polygon, Arbitrum. Solana is not a supported scan network.
+EVM revocation accepts the **18** networks in [api/supported-networks.md](../api/supported-networks.md). Overall revocation capability is **PARTIAL** (historical discovery window and standard-specific gaps).
+
+Solana SPL delegates are not revoked through the EVM path. Solana Advisory is separate, and production Solana RPC is currently not configured.
 
 ---
 
-## Related
+## B2B webhook
 
-- [api/webhooks.md](../api/webhooks.md)
-- [PRODUCT-STATUS.md](../PRODUCT-STATUS.md)
+Live event: `revocation.completed`  
+Details: [api/webhooks.md](../api/webhooks.md)

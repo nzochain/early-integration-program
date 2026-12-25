@@ -33,7 +33,7 @@ curl -sS -w "\nHTTP_STATUS:%{http_code}\n" \
   }'
 ```
 
-Valid `network` values: `ethereum` | `bnb` | `polygon` | `arbitrum`.
+Valid EVM `network` values: the 18 keys in [../api/supported-networks.md](../api/supported-networks.md) (`ethereum`, `bnb`, `polygon`, `arbitrum`, `base`, …).
 
 ## Contract risk
 
@@ -44,6 +44,18 @@ curl -sS -X POST "https://api.nzochain.com/api/v1/contracts/risk?lang=en" \
   -d '{
     "address": "0xYOUR_CONTRACT_ADDRESS",
     "network": "ethereum"
+  }'
+```
+
+## Token security
+
+```bash
+curl -sS -X POST "https://api.nzochain.com/api/v1/contracts/token?lang=en" \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: ${NZOCHAIN_API_KEY}" \
+  -d '{
+    "address": "0xYOUR_TOKEN_ADDRESS",
+    "network": "polygon"
   }'
 ```
 
@@ -73,7 +85,7 @@ The enum-style values above are illustrative response shapes, not a live numeric
 | `400` | Invalid body |
 | `401` | Missing / invalid / revoked API key |
 | `403` | `SCOPE_REQUIRED` or `PLAN_UPGRADE_REQUIRED` |
-| `429` | `RATE_LIMIT` (Free hard cap) or `HARD_CEILING` (paid after 3×) |
+| `429` | `RATE_LIMIT` at the contracted monthly quota, or a short-window throttle |
 
 ## Quota note
 

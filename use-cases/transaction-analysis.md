@@ -1,6 +1,6 @@
 # Use case: transaction analysis
 
-Analyze a proposed transaction (Transaction Firewall) before the user signs.
+Analyze a proposed EVM transaction (Transaction Firewall) before the user signs.
 
 ---
 
@@ -12,7 +12,7 @@ Analyze a proposed transaction (Transaction Firewall) before the user signs.
 | Scope | `transaction.analyze` |
 | Auth | `X-API-Key` |
 
-Free plan does **not** include Transaction Firewall. Attempting analyze on Free → `403 PLAN_UPGRADE_REQUIRED`.
+Free plan does **not** include Transaction Firewall → `403 PLAN_UPGRADE_REQUIRED`.
 
 ---
 
@@ -22,7 +22,7 @@ Free plan does **not** include Transaction Firewall. Attempting analyze on Free 
 
 ```json
 {
-  "chainId": 1,
+  "chainId": 8453,
   "wallet": "0xYOUR_WALLET_ADDRESS",
   "to": "0xYOUR_TO_ADDRESS",
   "calldata": "0xYOUR_CALLDATA",
@@ -30,22 +30,19 @@ Free plan does **not** include Transaction Firewall. Attempting analyze on Free 
 }
 ```
 
-Response follows the published Firewall envelope (`riskScore`, `riskLevel`, `decision`, `reasons`, `meta`).
+`chainId` must be one of the 18 EVM chain IDs in [api/supported-networks.md](../api/supported-networks.md). Solana is rejected.
 
-Source: https://docs.nzochain.com/api/v1
+This endpoint performs static decoding and contract intel. It does **not** run live simulation and does **not** consume the simulation quota.
+
+Response follows the Firewall envelope (`riskScore`, `riskLevel`, `decision`, `reasons`, `meta`).
 
 ---
 
 ## Integration tips
 
 - Run analysis server-side before presenting a signing prompt
-- Map `chainId` carefully to supported networks
+- Map `chainId` carefully
 - Handle `403` plan/scope errors and `429` quota errors distinctly
-- Advisory only — does not stop a user who bypasses your UI
+- Advisory only
 
----
-
-## Related
-
-- [transaction-simulation.md](./transaction-simulation.md)
-- [PRICING.md](../PRICING.md)
+Official docs: https://docs.nzochain.com/api/v1

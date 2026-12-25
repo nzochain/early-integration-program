@@ -2,12 +2,14 @@
 
 **Public documentation and REST API integration examples for NZOChain Web3 security infrastructure.**
 
-NZOChain helps developers, wallets, dApps, protocols and exchanges assess **wallet risk**, **smart-contract risk** and **transaction risk** on supported EVM networks through a documented REST API.
+NZOChain helps developers, wallets, dApps, protocols and exchanges assess **wallet risk**, **smart-contract risk** and **transaction risk** through a documented REST API.
 
 > **Primary journey:** [NZOChain website](https://nzochain.com/) → [Early Integration Program page](https://nzochain.com/early-integration/) → this repository for technical guides.  
 > GitHub is the complementary home for public docs and examples — not a replacement for the program landing page.
 
-**Version:** 1.1.0 · **Updated:** 2026-11-07 · **Branch:** `main`
+**Version:** 2.0.0 · **Updated:** 2026-12-25 · **Branch:** `main`
+
+Official product documentation: [https://docs.nzochain.com/](https://docs.nzochain.com/)
 
 ---
 
@@ -21,7 +23,7 @@ NZOChain helps developers, wallets, dApps, protocols and exchanges assess **wall
 | Integrations | cURL, JavaScript/TypeScript, Python, PHP, Go |
 | Use cases | Wallet scan, contracts, transactions, simulation, approvals |
 | API reference notes | Auth, networks, rate limits, webhooks |
-| Program info | How to join Early Integration; QuickNode Startup status |
+| Program info | How to join Early Integration |
 
 > **Scope:** documentation, integration examples and public resources only.  
 > This is **not** a release of NZOChain proprietary source code, backend systems or private infrastructure.  
@@ -33,18 +35,29 @@ NZOChain helps developers, wallets, dApps, protocols and exchanges assess **wall
 
 | Capability | Notes |
 |---|---|
-| Wallet risk scanning | On-demand REST analysis |
-| Contract risk analysis | On-demand REST analysis |
+| Wallet risk scanning | On-demand REST analysis on 18 EVM networks |
+| Contract risk analysis | `POST /api/v1/contracts/risk` on 18 EVM networks |
+| Token security | `POST /api/v1/contracts/token` on 18 EVM networks |
 | Transaction analysis | Transaction Firewall — Starter and above |
-| Transaction simulation | Plan quota; may use Tenderly when configured |
+| Transaction simulation | Starter+ quota; EVM `eth_simulateV1` or `eth_call` fallback |
 | Threat intelligence | Growth and above (tiered) |
-| Approval risk review & user-authorized revocation | User must sign in their wallet |
+| Wallet forensics | Starter+ with opt-in scope `forensic.investigate`; 4 core EVM networks |
+| Approval risk review & user-authorized revocation | User must sign in their wallet; 18 EVM networks |
+| Webhooks | Live event: `revocation.completed` only |
 | REST API | Official path — **no official SDK published** |
 
 Conditional features are not universal. See [PRICING.md](./PRICING.md) and [PRODUCT-STATUS.md](./PRODUCT-STATUS.md).
 
-**Supported scan networks:** Ethereum · BNB Chain · Polygon · Arbitrum  
-**Not** documented as supported: Solana, Base.
+**Supported networks (do not mix these counts — see [api/supported-networks.md](./api/supported-networks.md)):**
+- **18 EVM networks** for RPC, wallet scans, contract/token analysis and EVM revocation.
+- **4 mainnets** in the Real-Time Monitoring priority scope (`ethereum`, `bnb`, `polygon`, `base`). Production reports `operationalStatus: NOT_VERIFIED`.
+- **Solana Advisory** is a separate consultative family. Production currently reports Solana RPC as `rpc_not_configured`. Do not treat Solana as a fully operational EVM-equivalent network.
+
+**Payment methods:**
+- **B2B billing:** Stripe B2B Checkout.
+- **B2C billing:** direct on-chain crypto payment.
+- **Stripe B2C:** disabled.
+- **NOWPayments:** disabled.
 
 ---
 
@@ -56,7 +69,7 @@ Conditional features are not universal. See [PRICING.md](./PRICING.md) and [PROD
 | Early Integration Program (presentation) | https://nzochain.com/early-integration/ |
 | Developer Portal | https://developers.nzochain.com/ |
 | Product documentation | https://docs.nzochain.com/ |
-| API base | https://api.nzochain.com/ |
+| API base | https://api.nzochain.com/api |
 | Consumer app | https://app.nzochain.com/ |
 | This repository | https://github.com/nzochain/early-integration-program |
 
@@ -95,9 +108,8 @@ Full guide: [QUICKSTART.md](./QUICKSTART.md)
 | Rate limits & errors | [api/rate-limits-and-errors.md](./api/rate-limits-and-errors.md) |
 | Webhooks | [api/webhooks.md](./api/webhooks.md) |
 | Early Integration Program | [EARLY-INTEGRATION-PROGRAM.md](./EARLY-INTEGRATION-PROGRAM.md) |
-| QuickNode Startup Program | [QUICKNODE-STARTUP-PROGRAM.md](./QUICKNODE-STARTUP-PROGRAM.md) |
 | Security & roadmap | [SECURITY-AND-ROADMAP.md](./SECURITY-AND-ROADMAP.md) |
-| Contributing | [CONTRIBUTING.md](./CONTRIBUTING.md) |
+| Official docs | https://docs.nzochain.com/ |
 
 ### Integrations by language
 
@@ -114,21 +126,6 @@ Full guide: [QUICKSTART.md](./QUICKSTART.md)
 - [Transaction analysis](./use-cases/transaction-analysis.md)
 - [Transaction simulation](./use-cases/transaction-simulation.md)
 - [Approval revocation](./use-cases/approval-revocation.md)
-
----
-
-## Topics (for discovery)
-
-Useful search terms that describe this repository honestly:
-
-- Web3 security API documentation
-- Wallet risk scoring (EVM)
-- Smart contract risk analysis
-- Transaction firewall / simulation notes
-- Approval revocation (user-authorized)
-- Early Integration Program for NZOChain
-
-This repository is structured so documentation and examples can be found by developers, search engines and AI tools that index public GitHub content. **No ranking or indexing outcome is promised.**
 
 ---
 

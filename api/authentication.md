@@ -8,7 +8,7 @@ X-API-Key: YOUR_NZOCHAIN_API_KEY
 
 This is **not** cookie session auth and **not** `Authorization: Bearer` on product v1 routes.
 
-Developer Portal project/key/webhook management uses a **separate developer session JWT** contract. Product API calls use `X-API-Key`; portal management uses the developer session — keep these auth models separate.
+Developer Portal project/key/webhook management uses a **separate developer session JWT** contract.
 
 ---
 
@@ -16,11 +16,12 @@ Developer Portal project/key/webhook management uses a **separate developer sess
 
 1. Open https://developers.nzochain.com/
 2. Create a project
-3. Generate an API key (portal format commonly shown as `pk_live_...` in docs) and store it as a secret
+3. Generate an API key (`pk_live_...` in production, `pk_test_...` in sandbox) and store it as a secret
 
-New keys typically receive default v1 product scopes (including `wallet.scan`). You can restrict scopes in the portal.
+Default scopes on new keys: `wallet.scan`, `contract.scan`, `transaction.analyze`, `threat.check`, `risk.score`.  
+Opt-in: `forensic.investigate`, revocation scopes, `webhooks.revocation`.
 
-The B2C app (https://app.nzochain.com/) does **not** use this API key — it uses wallet connection.
+The B2C app does **not** use this API key.
 
 ---
 
@@ -29,12 +30,12 @@ The B2C app (https://app.nzochain.com/) does **not** use this API key — it use
 | Scope | Endpoint |
 |---|---|
 | `wallet.scan` | `POST /api/v1/wallets/risk` |
-| `contract.scan` | `POST /api/v1/contracts/risk` |
+| `contract.scan` | `POST /api/v1/contracts/risk` and `POST /api/v1/contracts/token` |
 | `transaction.analyze` | `POST /api/v1/transactions/analyze` and `/simulate` |
 | `threat.check` | `POST /api/v1/threats/check` |
+| `forensic.investigate` | `POST/GET /api/v1/forensics/investigations` (opt-in) |
 
-Missing scope → HTTP `403` with `SCOPE_REQUIRED` and `required`.
-
+Missing scope → HTTP `403` `SCOPE_REQUIRED`.  
 Plan gating is independent: you may have the scope and still receive `PLAN_UPGRADE_REQUIRED`.
 
 ---
@@ -48,6 +49,8 @@ curl -X POST "https://api.nzochain.com/api/v1/wallets/risk?lang=en" \
   -d '{"wallet":"0xYOUR_WALLET_ADDRESS","network":"ethereum"}'
 ```
 
+Without a key, production returns `401` with `X-API-Key header ausente`.
+
 ---
 
 ## Auth errors vs quota
@@ -57,9 +60,9 @@ curl -X POST "https://api.nzochain.com/api/v1/wallets/risk?lang=en" \
 | `401` | Missing, invalid or revoked API key |
 | `403` `SCOPE_REQUIRED` | Key lacks required scope |
 | `403` `PLAN_UPGRADE_REQUIRED` | Feature above plan |
-| `429` | Monthly quota / hard ceiling / short-window rate limit |
+| `429` | Monthly quota (`RATE_LIMIT`) or short-window throttle |
 
-**Quota exhaustion ≠ API key expiration.** A `429` does not mean the key expired.
+**Quota exhaustion ≠ API key expiration.**
 
 ---
 
