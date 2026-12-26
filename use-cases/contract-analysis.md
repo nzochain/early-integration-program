@@ -36,6 +36,6 @@ Same body shape. This endpoint separates native ERC-20 metadata/controls from co
 - Consumes monthly API call quota
 - Coverage of GoPlus/explorer enrichment is not identical on every EVM network
 - Treat output as advisory — contract analysis does not replace audits
-- Solana program inspection is a separate Advisory surface, not this EVM endpoint
+- Solana program inspection is a separate native surface, not this EVM endpoint
 
 Official docs: https://docs.nzochain.com/features/contract-analysis

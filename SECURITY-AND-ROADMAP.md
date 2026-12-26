@@ -36,7 +36,7 @@ This statement describes intent only. It is not a completed audit, a contracted 
 - Approval risk review and **user-authorized** revocation on 18 EVM networks
 - B2B webhook event: `revocation.completed`
 - REST API integration (no official SDK)
-- Solana Advisory as a separate consultative family (production RPC currently not configured)
+- Native Solana capability as a separate Base58 family (SOL, SPL Token, Token-2022)
 
 ### Evolving
 

@@ -1,6 +1,6 @@
 # Supported networks
 
-NZOChain publishes **three separate counts**. Do not add them together.
+NZOChain publishes **three separate network families**. Each family has its own scope.
 
 ## 18 EVM networks (RPC, scans, contracts, revocation)
 
@@ -40,14 +40,18 @@ Priority scope: `ethereum`, `bnb`, `polygon`, `base`.
 Test-only: Sepolia.  
 Deferred: `arbitrum`, `optimism`, `avalanche`, `gnosis`.
 
-Production currently reports `operationalStatus: NOT_VERIFIED`. Scheduled 6-hour re-scan is a different feature.
+Live event delivery is not yet operationally verified. Scheduled 6-hour re-scan is a different feature.
 
-## Solana Advisory (separate, consultative)
+Forensics uses `ethereum`, `bnb`, `polygon`, `arbitrum`. Real-Time Monitoring uses `ethereum`, `bnb`, `polygon`, `base`.
+
+## Solana (native, separate)
 
 - Keys: `solana`, `solana-devnet`
+- Base58 addresses; SOL, SPL Token and Token-2022
+- Wallet scan, risk analysis, program inspection, native simulation and SPL delegate flows
 - Not an EVM network and not included in `blockchainsSupported: 18`
-- Production health currently returns `rpc_not_configured`
-- Do not advertise Solana as fully operational
+- Live Solana WebSocket monitoring is not enabled
+- Official docs: https://docs.nzochain.com/features/solana-advisory
 
 ## Related
 

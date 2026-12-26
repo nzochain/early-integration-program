@@ -1,9 +1,9 @@
 # Product Status
 
-**As of:** 2026-12-25 · **Docs release:** 2.0.0  
+**As of:** 2026-12-26 · **Docs release:** 2.1.0  
 **Backend source of truth:** `nzochain/nzochain-api` `master` · **App:** `nzochain/nzochain-app` `master`
 
-This page describes the verified product state. Capabilities that are gated, unverified or RPC-unconfigured are labelled as such.
+This page describes the current product state. Unavailable capabilities are labelled as such.
 
 ---
 
@@ -25,7 +25,7 @@ Risk scores are advisory heuristic + multi-source signals — not an AI/ML guara
 | **On-demand scanning** | Available | `POST /api/v1/wallets/risk` or B2C dashboard |
 | **Heuristic reassessment** | Available | Every 4 hours; does not consume full scan quota |
 | **Opt-in scheduled re-scan (6h)** | Available (opt-in) | Distinct from Real-Time Monitoring |
-| **Real-Time Monitoring** | Scope defined, **not operationally verified** | Priority mainnets: ethereum, bnb, polygon, base. Production `operationalStatus: NOT_VERIFIED` |
+| **Real-Time Monitoring** | Scope defined, **live coverage not verified** | Priority mainnets: ethereum, bnb, polygon, base. Distinct from Forensics core networks |
 
 Cadence source: `GET /api/risk/monitoring-cadence`.
 
@@ -37,8 +37,8 @@ Do not collapse these into one number:
 
 - **18 EVM networks** for RPC, wallet scan, contracts/tokens and EVM revocation: `ethereum`, `bnb`, `polygon`, `arbitrum`, `base`, `optimism`, `avalanche`, `unichain`, `gnosis`, `linea`, `zksync`, `scroll`, `mantle`, `sonic`, `celo`, `sei`, `berachain`, `cronos`.
 - **4 core EVM networks** remain the Forensics set: `ethereum`, `bnb`, `polygon`, `arbitrum`. Coverage on the other 14 EVM networks is heterogeneous (GoPlus, explorer, simulation method).
-- **4 Real-Time Monitoring mainnets:** `ethereum`, `bnb`, `polygon`, `base`.
-- **Solana Advisory:** native consultative family (`solana`, `solana-devnet`). Production `GET /api/solana/health` currently returns `rpc_not_configured`. Not a fully operational network.
+- **4 Real-Time Monitoring mainnets:** `ethereum`, `bnb`, `polygon`, `base`. Live coverage is not yet verified.
+- **Solana:** native Base58 family (`solana`, `solana-devnet`) for SOL, SPL Token and Token-2022. Separate from the 18 EVM networks.
 
 Public counter: `GET /api/stats/public` → `blockchainsSupported: 18`.  
 Capability matrix: `GET /api/risk/networks`.
@@ -80,7 +80,8 @@ See [api/supported-networks.md](./api/supported-networks.md).
 - Incomplete analysis is never a safety guarantee.
 - EVM revocation capability is **PARTIAL** (historical discovery window, Permit2 SignatureTransfer, zkSync Permit2 address, Cronos public RPC).
 - Monthly quota exhaustion (`429 RATE_LIMIT`) does **not** expire the API key.
-- Solana must not be advertised as fully operational while production RPC is unconfigured.
+- Incomplete Solana analysis is never a safety guarantee; read `dataQuality`.
+- Live Real-Time Monitoring must not be advertised as operational until event delivery is verified.
 
 ---
 

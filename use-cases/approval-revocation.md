@@ -31,7 +31,7 @@ B2C entitlements do not map 1:1 to B2B API scopes.
 
 EVM revocation accepts the **18** networks in [api/supported-networks.md](../api/supported-networks.md). Overall revocation capability is **PARTIAL** (historical discovery window and standard-specific gaps).
 
-Solana SPL delegates are not revoked through the EVM path. Solana Advisory is separate, and production Solana RPC is currently not configured.
+Solana SPL / Token-2022 delegates are not revoked through the EVM path. Use the native Solana endpoints for discovery and user-signed revocation.
 
 ---
 

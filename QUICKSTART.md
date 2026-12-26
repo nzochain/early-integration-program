@@ -58,7 +58,7 @@ curl -sS -X POST "https://api.nzochain.com/api/v1/wallets/risk?lang=en" \
   -d '{"wallet":"0xYOUR_WALLET_ADDRESS","network":"ethereum"}'
 ```
 
-Do not send Solana addresses to this flow as if they were EVM. Solana Advisory is documented separately and production RPC is currently not configured.
+Do not send Solana addresses as if they were EVM. Use `network: "solana"` with a Base58 address, or the native `/api/solana/*` endpoints.
 
 More languages: [integrations/](./integrations/)
 

@@ -40,14 +40,14 @@ Scope: `wallet.scan` · Minimum plan: **Free**
 
 18 EVM keys listed in [api/supported-networks.md](../api/supported-networks.md).
 
-The unified DTO also accepts `solana` / `solana-devnet`. Treat that as Solana Advisory only. Production currently reports Solana RPC as `rpc_not_configured`.
+The unified DTO also accepts `solana` / `solana-devnet` with Base58 addresses. Native Solana endpoints are documented separately. Solana is not an EVM network.
 
 ---
 
 ## Limitations
 
 - On-demand by default; 4h heuristic reassessment and 6h opt-in re-scan are separate from Real-Time Monitoring
-- Real-Time Monitoring priority scope is 4 mainnets and is `NOT_VERIFIED` in production
+- Real-Time Monitoring priority scope is Ethereum, BNB Chain, Polygon and Base; live coverage is not yet verified
 - Consumes monthly B2B API quota
 - Results are advisory only
 

@@ -5,7 +5,7 @@
 > **Percurso principal:** [site NZOChain](https://nzochain.com/) → [página Early Integration](https://nzochain.com/early-integration/) → este repositório.  
 > Documentação oficial: [https://docs.nzochain.com/](https://docs.nzochain.com/)
 
-**Versão:** 2.0.0 · **Data:** 2026-12-25
+**Versão:** 2.1.0 · **Data:** 2026-12-26
 
 Idioma técnico principal: [README.md](./README.md) (inglês).
 
@@ -16,8 +16,8 @@ Idioma técnico principal: [README.md](./README.md) (inglês).
 - RiskScore: heurísticas, regras e sinais multi-fonte. Não é um modelo de IA/ML treinado.
 - Scans: on-demand; reavaliação heurística a cada 4h; re-scan agendado opt-in a cada 6h.
 - **18 redes EVM** para RPC, scans, contratos e revogação.
-- **4 mainnets** no âmbito de Real-Time Monitoring (`ethereum`, `bnb`, `polygon`, `base`) — produção reporta `NOT_VERIFIED`.
-- **Solana Advisory:** capacidade consultiva separada. Produção reporta RPC Solana `rpc_not_configured`. Não anunciar como rede totalmente operacional.
+- **4 mainnets** no âmbito de Real-Time Monitoring (`ethereum`, `bnb`, `polygon`, `base`). A cobertura live ainda não está verificada. Esta lista é distinta do conjunto Forensics (`ethereum`, `bnb`, `polygon`, `arbitrum`).
+- **Solana:** capacidade nativa Base58 (`solana`, `solana-devnet`) para SOL, SPL Token e Token-2022. Não é uma rede EVM.
 - SDK oficial: não publicado. Integração via REST com `X-API-Key`.
 - Webhook live: apenas `revocation.completed`.
 

@@ -7,7 +7,7 @@ NZOChain helps developers, wallets, dApps, protocols and exchanges assess **wall
 > **Primary journey:** [NZOChain website](https://nzochain.com/) → [Early Integration Program page](https://nzochain.com/early-integration/) → this repository for technical guides.  
 > GitHub is the complementary home for public docs and examples — not a replacement for the program landing page.
 
-**Version:** 2.0.0 · **Updated:** 2026-12-25 · **Branch:** `main`
+**Version:** 2.1.0 · **Updated:** 2026-12-26 · **Branch:** `main`
 
 Official product documentation: [https://docs.nzochain.com/](https://docs.nzochain.com/)
 
@@ -35,7 +35,7 @@ Official product documentation: [https://docs.nzochain.com/](https://docs.nzocha
 
 | Capability | Notes |
 |---|---|
-| Wallet risk scanning | On-demand REST analysis on 18 EVM networks |
+| Wallet risk scanning | On-demand REST analysis on 18 EVM networks; Solana uses native Base58 endpoints |
 | Contract risk analysis | `POST /api/v1/contracts/risk` on 18 EVM networks |
 | Token security | `POST /api/v1/contracts/token` on 18 EVM networks |
 | Transaction analysis | Transaction Firewall — Starter and above |
@@ -48,10 +48,10 @@ Official product documentation: [https://docs.nzochain.com/](https://docs.nzocha
 
 Conditional features are not universal. See [PRICING.md](./PRICING.md) and [PRODUCT-STATUS.md](./PRODUCT-STATUS.md).
 
-**Supported networks (do not mix these counts — see [api/supported-networks.md](./api/supported-networks.md)):**
+**Supported networks (see [api/supported-networks.md](./api/supported-networks.md)):**
 - **18 EVM networks** for RPC, wallet scans, contract/token analysis and EVM revocation.
-- **4 mainnets** in the Real-Time Monitoring priority scope (`ethereum`, `bnb`, `polygon`, `base`). Production reports `operationalStatus: NOT_VERIFIED`.
-- **Solana Advisory** is a separate consultative family. Production currently reports Solana RPC as `rpc_not_configured`. Do not treat Solana as a fully operational EVM-equivalent network.
+- **4 mainnets** in the Real-Time Monitoring priority scope (`ethereum`, `bnb`, `polygon`, `base`). Live coverage is not yet verified. This list is distinct from the Forensics core set (`ethereum`, `bnb`, `polygon`, `arbitrum`).
+- **Solana** is a native Base58 capability (`solana`, `solana-devnet`) for SOL, SPL Token and Token-2022. It is not an EVM network.
 
 **Payment methods:**
 - **B2B billing:** Stripe B2B Checkout.

@@ -87,7 +87,7 @@ Values from production `GET /api/plans`:
 - Scan coverage: 18 EVM networks.
 - Optional 6-hour scheduled re-scan on paid plans (opt-in).
 - Manual wallet-signed revocation is listed on all B2C plans, including Free.
-- Paid B2C plans mention an optional real-time monitoring add-on; production monitoring status remains `NOT_VERIFIED`.
+- Paid B2C plans may mention an optional real-time monitoring add-on; live coverage is not yet verified.
 - B2C payment: on-chain crypto. Stripe B2C disabled.
 
 B2C entitlements are **not** B2B API call quotas.
